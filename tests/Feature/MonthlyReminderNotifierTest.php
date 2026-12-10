@@ -39,6 +39,8 @@ class MonthlyReminderNotifierTest extends TestCase
             'database.connections.mysql.username' => 'tahseelusr',
             'database.connections.mysql.password' => 'YourStrongPassword123!',
             'zernio.driver' => 'zernio',
+            // v1 contract on purpose (spec 024): these fakes are v1-shaped.
+            'zernio.api_version' => 'v1',
             'zernio.sandbox' => false,
             'zernio.api_key' => 'sk_test_key',
             'zernio.account_id' => 'acct_test',

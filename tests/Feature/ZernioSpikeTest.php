@@ -13,6 +13,10 @@ class ZernioSpikeTest extends TestCase
         parent::setUp();
 
         config([
+            // This file pins the **v1** contract on purpose (spec 024 regression):
+            // v1 must keep working unchanged, so it opts into v1 explicitly instead
+            // of relying on the default version.
+            'zernio.api_version' => 'v1',
             'zernio.api_key' => 'sk_test_key',
             'zernio.account_id' => 'acct123',
             'zernio.base_url' => 'https://zernio.com/api/v1',

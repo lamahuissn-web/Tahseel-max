@@ -10,7 +10,19 @@ return [
     'driver' => env('WHATSAPP_DRIVER', 'openwa'),
 
     // Zernio API settings
-    'base_url' => env('ZERNIO_BASE_URL', 'https://zernio.com/api/v1'),
+    //
+    // API version switch (spec 024): 'v2' (default) or 'v1'.
+    // v1 is supported until 2027-03-07 and keeps working after that without support.
+    // Flipping this back to 'v1' restores the old host and request shapes exactly.
+    'api_version' => env('ZERNIO_API_VERSION', 'v2'),
+
+    // Legacy single knob. If it still points at the v1 host while api_version=v2,
+    // the service upgrades it to v2_base_url automatically (no .env edit needed).
+    'base_url' => env('ZERNIO_BASE_URL', 'https://api.zernio.com/v2'),
+
+    'v1_base_url' => env('ZERNIO_V1_BASE_URL', 'https://zernio.com/api/v1'),
+    'v2_base_url' => env('ZERNIO_V2_BASE_URL', 'https://api.zernio.com/v2'),
+
     'api_key' => env('ZERNIO_API_KEY', ''),
     'account_id' => env('ZERNIO_ACCOUNT_ID', ''),
 

@@ -30,6 +30,8 @@ class ZernioEndToEndTest extends TestCase
             'database.connections.mysql.username' => 'tahseelusr',
             'database.connections.mysql.password' => 'YourStrongPassword123!',
             'zernio.webhook_secret' => 'test_e2e_secret',
+            // v1 contract on purpose (spec 024): these fakes are v1-shaped.
+            'zernio.api_version' => 'v1',
             'zernio.sandbox' => true,
             'zernio.api_key' => 'sk_e2e_test_key',
             'zernio.account_id' => 'acct_e2e_test',
